@@ -1,69 +1,75 @@
-# S&P 500 Data Analytics Project
+# S&P 500 Data Analytics: Uncovering Market Gems & Strategy
 
-## 1. Project Overview
-This project analyzes the S&P 500 index and its constituent companies to uncover investment insights, evaluate market trends, and answer key financial questions. The analysis spans data quality assessment, preparation, and in-depth Exploratory Data Analysis (EDA).
+**Project Status:** Completed 
+**Analyst:** Alejandro Vigo
 
-**Key Objectives:**
-- Identify the most valuable companies by Market Cap.
-- Determine the best and worst performing stocks since 2010.
-- Analyze the best days of the month for Dollar Cost Averaging (DCA).
-- Discover "Investment Gems": companies with high revenue growth but relatively low market valuation.
-- Evaluate the relationship between financial metrics (EBITDA, Revenue) and stock returns.
+## 🚀 Project Overview & Key Insights
+This project goes beyond simple data visualization to answer a critical financial question: **Depending on market conditions, what is the optimal investment strategy within the S&P 500?**
 
-## 2. Project Structure
-The project is organized into a chronological series of Jupyter Notebooks:
+By analyzing historical price data, financial fundamentals (Revenue, EBITDA), and sector performance, we uncovered three major insights that challenge conventional wisdom:
 
-- **`00_Project_design.ipynb`**: Defines the project goals, seed questions, KPIs, and data sources.
-- **`01_Data_quality.ipynb`**: loads raw data and identifies issues (e.g., mixed types in daily updates).
-- **`02_Data_preparation.ipynb`**: Cleans and structures the data, specifically fixing the `SnP_daily_update.csv` header issues.
-- **`03_EDA.ipynb`**: The core analysis notebook containing visualizations and statistical tests.
-- **`04_Conclusions.ipynb`**: A summary notebook that compiles the answers to all seed questions and provides actionable investment insights.
+### 1. The "Turn-of-the-Month" Effect (Optimal DCA Strategy)
+Our analysis confirms that **timing matters** for Dollar Cost Averaging. 
+- **Finding:** The **first 3 days of the month** consistently show higher average forward returns compared to any other period.
+- **Why?** Likely driven by systematic capital inflows (401k contributions, fund rebalancing) that create buying pressure.
+- **Action:** Schedule automatic investments for the **1st of the month** to maximize long-term compounding.
 
-## 3. Methodology & Data Pipeline
+### 2. Fundamentals < Growth (The "Tech Tax")
+Contrary to value investing principles, our correlation analysis revealed that **strong fundamentals (High EBITDA, Revenue) do NOT correlate strongly with comparison stock returns** (Correlation < 0.2).
+- **Finding:** The market pays a massive premium for **Future Growth** and **Narrative** (Tech sector) rather than current profitability. 
+- **Risk:** The index is highly concentrated (HHI ~0.165), effectively making the S&P 500 a "Tech Sector ETF" disguised as a diversified index.
 
-### 3.1 Data Loading & Quality
-We utilize two primary datasets:
-- `sp500_companies.csv`: Fundamental data (Sector, Market Cap, Revenue, EBITDA).
-- `sp500_index.csv` & `SnP_daily_update.csv`: Historical price data.
+### 3. Identifying Undervalued "Gems" 💎
+We built a screener to identify companies that defy the high-valuation trend—stocks with **top-tier growth** but **bottom-tier valuations**.
+- **Criteria:** 
+    - Revenue Growth: >90th Percentile
+    - Market Cap: <25th Percentile
+- **Top Picks identified:** *PODD, SMCI, STX* (at time of analysis). These represent high-risk, high-reward satellite holdings for an active portfolio.
 
-**Key Fix:** The daily update file contained a complex header structure and mixed data types, which were resolved in the Data Preparation phase to ensure accurate time-series analysis.
+---
 
-### 3.2 Exploratory Data Analysis (EDA)
-We performed extensive analysis on:
-- **Sector Concentration:** Analyzing the Herfindahl-Hirschman Index (HHI) to understand market diversity.
-- **Volatility vs Return:** Identifying high-risk, high-reward stocks (e.g., NVDA, TSLA).
-- **Correlation Matrix:** Testing if EBITDA or Revenue Growth correlates with Total Return.
+## 📂 Project Structure
+The analysis is structured logically across 5 notebooks. Run them in order for the full pipeline:
 
-## 4. Key Findings
+| Notebook | Description |
+|----------|-------------|
+| **`00_Project_design`** | Defines the "Seed Questions," KPIs, and data architecture. |
+| **`01_Data_quality`** | Audit of raw data. Identifies issues like mixed types in daily records. |
+| **`02_Data_preparation`** | **Critical Step.** Cleans the `SnP_daily_update.csv`, fixes headers, and merges datasets. |
+| **`03_EDA`** | The core analysis. Visualizes distributions, correlations, and tests the DCA hypothesis. |
+| **`04_Conclusions`** | Synthesizes all findings into actionable investment recommendations. |
 
-### 📅 Optimal DCA Strategy
-Our analysis suggests that the **first 3 days of the month** consistently show higher average forward returns compared to the rest of the month. This supports the "turn-of-the-month" effect where capital inflows (salaries, automatic investments) drive prices up.
+---
 
-### 💎 Investment "Gems"
-We identified a shortlist of companies exhibiting **High Revenue Growth (>90th percentile)** but **Lower Market Cap (<25th percentile)**. These represent potential undervalued growth opportunities.
-*Examples identified in analysis: PODD, SMCI, STX.*
+## ⚙️ Setup & Usage
 
-### 📊 Market Dynamics
-- **Sector Bias:** The index is moderately concentrated (HHI ~0.16), with a heavy weighting towards Technology.
-- **EBITDA vs Returns:** Surprisingly, EBITDA alone showed a weak correlation (0.07) with total stock returns, suggesting that market sentiment and future growth expectations (valuation multiples) are stronger drivers of price than current absolute profitability.
+### 1. Environment
+Clone the repo and install dependencies:
+```bash
+# Option A: Conda (Recommended)
+conda env create -f environment.yml
+conda activate stock
 
-## 5. How to Run
-1. **Environment Setup**:
-   Ensure you have the necessary dependencies. You can install them using the provided `environment.yml`:
-   ```bash
-   conda env create -f environment.yml
-   conda activate stock
-   ```
-   Or install key libraries manually:
-   ```bash
-   pip install pandas numpy matplotlib seaborn
-   ```
+# Option B: Pip
+pip install pandas numpy matplotlib seaborn scipy
+```
 
-2. **Data Availability**:
-   > **Note**: The file `data/raw/SnP_daily_update.csv` is excluded from this repository due to its large size (>100MB). You may need to download it from the original source or contact the author for access.
+### 2. Data Availability ⚠️
+> **Note:** The file `data/raw/SnP_daily_update.csv` is **excluded** from this repository due to GitHub's 100MB file size limit.
+> 
+> To run the notebooks locally, you must:
+> 1. Download the S&P 500 dataset (e.g., from Kaggle or Financial Modeling Prep).
+> 2. Place the daily price CSV in `data/raw/` and rename it to `SnP_daily_update.csv`.
 
-3. **Execution Order**:
-   - `02_Data_preparation.ipynb`: Generates processed data (requires raw data).
-   - `03_EDA.ipynb`: Full exploratory analysis.
+### 3. Running the Analysis
+Launch Jupyter Lab/Notebook and execute the notebooks in numerical order (00 -> 04).
+```bash
+jupyter lab
+```
 
+---
 
+## 📊 Methodology
+- **Data Sources:** `sp500_companies.csv` (Fundamentals), `sp500_index.csv` (Benchmark), `SnP_daily_update.csv` (Price History).
+- **Key Metrics:** CAGR, Sharpe Ratio, HHI (Concentration), Correlation Matrices.
+- **Tools:** Python, Pandas, Matplotlib, Seaborn.
